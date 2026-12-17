@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="作业三：车辆识别。在浏览器本地用目标检测模型识别照片中的汽车、公交、卡车、摩托车与自行车。">
+  <meta name="theme-color" content="#ebe5d6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322312a'/%3E%3Cpath d='M17 39c0-13 6-21 15-21s15 8 15 21v6H17z' fill='%23997856' stroke='%23f4eddd' stroke-width='3'/%3E%3Ccircle cx='27' cy='31' r='2.5' fill='%23f4eddd'/%3E%3Ccircle cx='40' cy='31' r='2.5' fill='%23f4eddd'/%3E%3Crect x='27' y='38' width='13' height='8' rx='4' fill='%23d17e4c'/%3E%3C/svg%3E">
+  <title>作业三：车辆识别 · 宫钰杰</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/vehicle.css">
+  <script src="../assets/vendor/tf.min.js" defer></script>
+  <script src="../assets/vendor/coco-ssd.min.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/vehicle.js" defer></script>
+</head>
+<body data-page="vehicle">
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="返回作业站首页">
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path d="M9 30c0-11 5-18 15-18s15 7 15 18v7H9z" fill="#997856"/>
+          <ellipse cx="15" cy="12" rx="4.5" ry="3" transform="rotate(-20 15 12)" fill="#997856"/>
+          <ellipse cx="33" cy="12" rx="4.5" ry="3" transform="rotate(20 33 12)" fill="#997856"/>
+          <circle cx="18.5" cy="24" r="1.8" fill="#f6f0e1"/>
+          <circle cx="29.5" cy="24" r="1.8" fill="#f6f0e1"/>
+          <rect x="19" y="29" width="10" height="8" rx="4" fill="#d17f4d"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong>作业站</strong>
+        <small>HOMEWORK CLUB</small>
+      </span>
+    </a>
+
+    <a class="back-button" href="../index.html" data-page-link>
+      <span aria-hidden="true">←</span>
+      返回首页
+    </a>
+  </header>
+
+  <main id="main" class="page-shell vehicle-page">
+
+    <section class="sub-hero vehicle-hero">
+      <div class="sub-hero-copy reveal" data-reveal>
+        <div class="eyebrow">
+          <span class="eyebrow-box">ASSIGNMENT 03</span>
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>VISION LAB / VEHICLE ID</span>
+        </div>
+        <h1>作业三：车辆识别</h1>
+        <p class="sub-lead">上传一张道路照片，让浏览器里的目标检测模型把车辆框出来。图片不上传服务器，推理、标注和统计都在当前页面完成。</p>
+        <div class="vehicle-meta" aria-label="实验参数">
+          <span><b>5</b> CLASSES</span>
+          <span><b>300</b> × 300 INPUT</span>
+          <span><b>100%</b> LOCAL</span>
+          <span><b>TF.JS</b> RUNTIME</span>
+        </div>
+      </div>
+
+      <div class="vehicle-blueprint reveal" data-reveal style="--reveal-delay: 120ms" aria-hidden="true">
+        <span class="blueprint-label">DETECTION / BOUNDING BOX</span>
+        <svg class="blueprint-svg" viewBox="0 0 360 250">
+          <path d="M16 205h328M52 205 96 96h168l44 109" fill="none" stroke="#22312a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M104 118h152M92 158h176" fill="none" stroke="#a8b59e" stroke-width="3" stroke-dasharray="8 8"/>
+          <rect x="120" y="92" width="126" height="92" rx="8" fill="#d17f4d" stroke="#22312a" stroke-width="5"/>
+          <path d="M132 128h102l-11-24a12 12 0 0 0-11-7h-58a12 12 0 0 0-11 7z" fill="#f2ebdb" stroke="#22312a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M138 128v37M228 128v37" stroke="#22312a" stroke-width="4"/>
+          <circle cx="151" cy="169" r="13" fill="#2f4439" stroke="#22312a" stroke-width="4"/>
+          <circle cx="215" cy="169" r="13" fill="#2f4439" stroke="#22312a" stroke-width="4"/>
+          <circle cx="151" cy="169" r="4" fill="#f2ebdb"/>
+          <circle cx="215" cy="169" r="4" fill="#f2ebdb"/>
+          <rect x="230" y="84" width="70" height="21" rx="5" fill="#22312a"/>
+          <text x="236" y="99" font-family="monospace" font-size="10" fill="#f6f0e1">CAR 0.94</text>
+          <rect x="86" y="58" width="194" height="148" rx="6" fill="none" stroke="#d17f4d" stroke-width="3" stroke-dasharray="10 7"/>
+          <path d="M86 70V58h16M258 58h16v12M86 194v12h16M258 206h16v-12" fill="none" stroke="#d17f4d" stroke-width="4"/>
+          <path d="M303 36l4-12 4 12 12 4-12 4-4 12-4-12-12-4z" fill="#a8b59e" stroke="#22312a" stroke-width="3"/>
+        </svg>
+        <div class="blueprint-foot">
+          <span>IMAGE IN</span>
+          <span>LOCAL MODEL</span>
+          <span>BOXES OUT</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="detect-section" aria-labelledby="bench-title">
+      <div class="section-strip reveal" data-reveal>
+        <span class="section-no">01</span>
+        <h2 id="bench-title">车辆识别工作台</h2>
+        <span class="strip-line" aria-hidden="true"></span>
+        <span class="strip-en">DETECTION BENCH</span>
+      </div>
+
+      <p class="detect-lede reveal" data-reveal>左侧放入照片并点击识别，右侧会按类别汇总车辆数量与置信度。拖动门槛滑块可以即时过滤结果，不需要重新跑模型。</p>
+
+      <div class="bench-grid">
+        <article class="detect-card reveal" data-reveal>
+          <div class="card-head-row">
+            <span class="lab-kicker">STEP 01 / INPUT</span>
+            <span class="card-badge">LOCAL FILE</span>
+          </div>
+          <h3>选择一张道路照片</h3>
+          <p class="card-hint">支持 JPG / PNG / WEBP，单张不超过 15 MB。文件只在本页读取，不会离开你的设备。</p>
+
+          <label class="drop-zone" id="dropZone" for="imageInput">
+            <input class="visually-hidden" id="imageInput" type="file" accept="image/*">
+            <span class="drop-inner" id="dropInner">
+              <span class="drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect x="4" y="7" width="24" height="18" rx="4" stroke="#22312a" stroke-width="2.5"/>
+                  <path d="M16 20V11m0 0-4 4m4-4 4 4" stroke="#22312a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 22v3h14v-3" stroke="#22312a" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <b>拖入照片，或点击选择</b>
+              <span>画面里有车更容易识别；光线、角度和遮挡会影响结果。</span>
+              <em>JPG / PNG / WEBP · ≤ 15 MB</em>
+            </span>
+            <span class="canvas-holder" id="canvasHolder" hidden>
+              <canvas id="resultCanvas"></canvas>
+              <span class="canvas-tag" id="canvasTag">等待识别</span>
+            </span>
+          </label>
+
+          <div class="upload-actions">
+            <button type="button" class="btn btn-dark" id="detectBtn" disabled>
+              <span class="btn-icon" aria-hidden="true">▶</span>
+              <span id="detectLabel">开始识别</span>
+            </button>
+            <button type="button" class="btn ghost-btn" id="clearBtn" disabled>清除图片</button>
+          </div>
+
+          <div class="status-line" id="statusLine" role="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">模型待加载 · 首次识别读取本地权重，请稍候</span>
+          </div>
+
+          <div class="threshold-row">
+            <label for="scoreLimit">置信度门槛</label>
+            <input id="scoreLimit" type="range" min="10" max="90" value="30" step="5">
+            <output id="scoreOutput" for="scoreLimit">≥ 0.30</output>
+          </div>
+        </article>
+
+        <article class="detect-card result-card reveal" data-reveal style="--reveal-delay: 130ms">
+          <div class="card-head-row">
+            <span class="lab-kicker">STEP 02 / OUTPUT</span>
+            <span class="card-badge" id="resultCount">0 FOUND</span>
+          </div>
+          <h3>识别结果</h3>
+
+          <div class="summary-grid" aria-label="识别统计">
+            <div><b id="totalCount">0</b><span>车辆目标</span></div>
+            <div><b id="classCount">0</b><span>类别数</span></div>
+            <div><b id="bestScore">--</b><span>最高置信度</span></div>
+          </div>
+
+          <div class="result-empty" id="resultEmpty">
+            <svg viewBox="0 0 200 112" aria-hidden="true">
+              <rect x="34" y="18" width="132" height="78" rx="6" fill="none" stroke="#d17f4d" stroke-width="2.5" stroke-dasharray="8 6"/>
+              <path d="M46 74h108M62 74l12-24h52l12 24" fill="none" stroke="#22312a" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="72" cy="78" r="9" fill="#2f4439" stroke="#22312a" stroke-width="2.5"/>
+              <circle cx="128" cy="78" r="9" fill="#2f4439" stroke="#22312a" stroke-width="2.5"/>
+              <rect x="74" y="26" width="52" height="15" rx="4" fill="#22312a"/>
+              <text x="79" y="37" font-family="monospace" font-size="8" fill="#f6f0e1">WAITING</text>
+            </svg>
+            <b>等待一张照片</b>
+            <span>上传图片并点击“开始识别”，这里会列出识别到的车辆类别。</span>
+          </div>
+
+          <div class="result-groups" id="resultGroups" hidden></div>
+
+          <div class="notice-line">仅识别下页列出的 5 类常见车辆。结果用于学习演示，不用于执法、计费或任何实际决策。</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="class-section" aria-labelledby="class-title">
+      <div class="section-strip reveal" data-reveal>
+        <span class="section-no">02</span>
+        <h2 id="class-title">车辆类别字典</h2>
+        <span class="strip-line" aria-hidden="true"></span>
+        <span class="strip-en">COCO CLASSES</span>
+      </div>
+      <p class="detect-lede reveal" data-reveal>模型原本认识 80 类通用物体，这里只保留与道路车辆相关的 5 类。其余目标会被过滤掉，不参与统计。</p>
+
+      <div class="class-grid">
+        <article class="class-chip reveal" data-reveal>
+          <svg viewBox="0 0 120 60" aria-hidden="true">
+            <path d="M12 42h96M22 42l10-20h54l12 20" fill="none" stroke="#22312a" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="37" cy="44" r="8" fill="#2f4439"/><circle cx="91" cy="44" r="8" fill="#2f4439"/>
+            <path d="M40 25h38" stroke="#d17f4d" stroke-width="4"/>
+          </svg>
+          <b>小汽车</b><span>CAR</span>
+        </article>
+        <article class="class-chip reveal" data-reveal style="--reveal-delay: 60ms">
+          <svg viewBox="0 0 120 60" aria-hidden="true">
+            <rect x="16" y="10" width="88" height="36" rx="7" fill="none" stroke="#22312a" stroke-width="4"/>
+            <path d="M26 18h68v17H26zM24 35h72" fill="none" stroke="#2f4439" stroke-width="4"/>
+            <circle cx="36" cy="46" r="6" fill="#d17f4d"/><circle cx="84" cy="46" r="6" fill="#d17f4d"/>
+          </svg>
+          <b>公交车</b><span>BUS</span>
+        </article>
+        <article class="class-chip reveal" data-reveal style="--reveal-delay: 120ms">
+          <svg viewBox="0 0 120 60" aria-hidden="true">
+            <path d="M10 40h100M18 40V19h54v21M72 28h18l12 12v0H72z" fill="none" stroke="#22312a" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="36" cy="43" r="7" fill="#2f4439"/><circle cx="84" cy="43" r="7" fill="#2f4439"/>
+          </svg>
+          <b>卡车</b><span>TRUCK</span>
+        </article>
+        <article class="class-chip reveal" data-reveal style="--reveal-delay: 180ms">
+          <svg viewBox="0 0 120 60" aria-hidden="true">
+            <circle cx="32" cy="41" r="11" fill="none" stroke="#22312a" stroke-width="4"/>
+            <circle cx="88" cy="41" r="11" fill="none" stroke="#22312a" stroke-width="4"/>
+            <path d="M32 41 51 24h20l17 17M52 24h18" fill="none" stroke="#d17f4d" stroke-width="4" stroke-linejoin="round"/>
+          </svg>
+          <b>摩托车</b><span>MOTORCYCLE</span>
+        </article>
+        <article class="class-chip reveal" data-reveal style="--reveal-delay: 240ms">
+          <svg viewBox="0 0 120 60" aria-hidden="true">
+            <circle cx="30" cy="41" r="12" fill="none" stroke="#22312a" stroke-width="4"/>
+            <circle cx="90" cy="41" r="12" fill="none" stroke="#22312a" stroke-width="4"/>
+            <path d="M30 41 51 22h18l21 19M51 22 44 41M69 22l7 19" fill="none" stroke="#2f4439" stroke-width="4" stroke-linejoin="round"/>
+          </svg>
+          <b>自行车</b><span>BICYCLE</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="steps-section" aria-labelledby="steps-title">
+      <div class="section-strip reveal" data-reveal>
+        <span class="section-no">03</span>
+        <h2 id="steps-title">它是怎么跑起来的</h2>
+        <span class="strip-line" aria-hidden="true"></span>
+        <span class="strip-en">HOW IT WORKS</span>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card reveal" data-reveal>
+          <b>01</b>
+          <h3>读取本地图片</h3>
+          <p>文件通过 FileReader 与 Image 解码到内存，绘制进页面画布。</p>
+          <span>NO UPLOAD</span>
+        </article>
+        <article class="step-card reveal" data-reveal style="--reveal-delay: 60ms">
+          <b>02</b>
+          <h3>浏览器内推理</h3>
+          <p>TensorFlow.js 加载本地 SSD Lite MobileNet V2 权重，输出候选框。</p>
+          <span>SSD LITE</span>
+        </article>
+        <article class="step-card reveal" data-reveal style="--reveal-delay: 120ms">
+          <b>03</b>
+          <h3>过滤车辆类别</h3>
+          <p>只保留 car / bus / truck / motorcycle / bicycle，按门槛筛选。</p>
+          <span>5 CLASSES</span>
+        </article>
+        <article class="step-card reveal" data-reveal style="--reveal-delay: 180ms">
+          <b>04</b>
+          <h3>画框与统计</h3>
+          <p>在画布上标出类别和置信度，右侧同步汇总数量与最高分。</p>
+          <span>LIVE RESULT</span>
+        </article>
+      </div>
+
+      <div class="snippet-shell reveal" data-reveal>
+        <div class="snippet-bar">
+          <span>vehicle.js / 核心调用</span>
+          <span>TF.JS 3.x</span>
+        </div>
+<pre><code>const model = await cocoSsd.load({
+  base: 'lite_mobilenet_v2',
+  modelUrl: '../assets/vendor/coco-ssd/model.json'
+});
+const predictions = await model.detect(image, 20, 0.2);
+const vehicles = predictions.filter(p =&gt; VEHICLE_CLASSES.has(p.class));</code></pre>
+      </div>
+    </section>
+
+    <section class="tagline-section" aria-label="作业三结语">
+      <div class="tagline-doodle tagline-doodle-left" aria-hidden="true">
+        <span class="doodle-star">★</span>
+        <span class="doodle-square"></span>
+        <span class="doodle-plus">+</span>
+      </div>
+      <div class="tagline-sticker reveal" data-reveal>
+        <span class="sticker-tape sticker-tape-left" aria-hidden="true"></span>
+        <span class="sticker-tape sticker-tape-right" aria-hidden="true"></span>
+        <span class="tagline-kicker">SEE FIRST / LABEL LATER</span>
+        <p>先把车框出来，再谈看懂这条路。</p>
+      </div>
+      <div class="tagline-doodle tagline-doodle-right" aria-hidden="true">
+        <span class="doodle-star small">★</span>
+        <span class="doodle-square rotate"></span>
+        <span class="doodle-line"></span>
+      </div>
+    </section>
+
+    <div class="back-home-row reveal" data-reveal>
+      <a class="btn btn-dark" href="../index.html" data-page-link>
+        <span class="btn-icon" aria-hidden="true">←</span>
+        返回首页
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>ASSIGNMENT 03 / VISION LAB</span>
+    <span>HOMEWORK CLUB</span>
+  </footer>
+
+</body>
+</html>

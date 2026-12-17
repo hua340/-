@@ -6,17 +6,23 @@
 
 ```text
 homework-site/
-  index.html                 首页：我的作业展示 + 关于我 + 两个作业入口
+  index.html                 首页：我的作业展示 + 关于我 + 三个作业入口
   agent-job/
     index.html               作业一：Agent 使用展示
   mlp-job/
     index.html               作业二：用 MLP 训练 XOR（TensorFlow & PyTorch）
+  vehicle-job/
+    index.html               作业三：车辆识别（浏览器内目标检测）
   assets/
     css/style.css            全站统一样式
     css/mlp.css              作业二双实验台与分类可视化
+    css/vehicle.css          作业三车辆识别工作台
     js/site.js               动画、页面跳转、编辑模式、localStorage
     js/mlp.js                TensorFlow.js / JS 版 PyTorch 的 XOR 训练
+    js/vehicle.js            作业三：本地图片读取、推理、画框与统计
     vendor/tf.min.js         本地 TensorFlow.js（无需访问 CDN）
+    vendor/coco-ssd.min.js   本地 COCO-SSD 目标检测封装
+    vendor/coco-ssd/         本地 SSD Lite MobileNet V2 模型权重
   README.md
 ```
 

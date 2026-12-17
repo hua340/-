@@ -835,6 +835,28 @@ svg {
   color: var(--cream);
 }
 
+/* 第三份作业加入后，桌面端改为三栏；窄屏仍沿用原有断点 */
+.assignment-grid.has-third {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1040px) {
+  .assignment-grid.has-third {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .assignment-grid.has-third {
+    grid-template-columns: 1fr;
+  }
+}
+
+.assignment-vehicle .card-type {
+  background: var(--navy);
+  color: var(--cream);
+}
+
 .card-art {
   position: relative;
   display: grid;
@@ -863,6 +885,12 @@ svg {
   background:
     radial-gradient(circle at 80% 22%, rgba(209, 127, 77, 0.2), transparent 34%),
     #d4d9ca;
+}
+
+.card-art-vehicle {
+  background:
+    radial-gradient(circle at 78% 24%, rgba(45, 64, 82, 0.24), transparent 36%),
+    #d9dccd;
 }
 
 .card-art svg {

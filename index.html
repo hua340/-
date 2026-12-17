@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="宫钰杰的作业展示：Agent 使用展示与用 MLP 训练 XOR。">
+  <meta name="description" content="宫钰杰的作业展示：Agent 使用展示、用 MLP 训练 XOR 与车辆识别。">
   <meta name="theme-color" content="#ebe5d6">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322312a'/%3E%3Cpath d='M17 39c0-13 6-21 15-21s15 8 15 21v6H17z' fill='%23997856' stroke='%23f4eddd' stroke-width='3'/%3E%3Ccircle cx='27' cy='31' r='2.5' fill='%23f4eddd'/%3E%3Ccircle cx='40' cy='31' r='2.5' fill='%23f4eddd'/%3E%3Crect x='27' y='38' width='13' height='8' rx='4' fill='%23d17e4c'/%3E%3C/svg%3E">
   <title>我的作业展示 · 宫钰杰</title>
@@ -58,6 +58,7 @@
         <div class="hero-tags" aria-label="网站包含的内容">
           <span class="mini-tag">AGENTS</span>
           <span class="mini-tag">NEURAL NET</span>
+          <span class="mini-tag">COMPUTER VISION</span>
           <span class="mini-tag">STATIC SITE</span>
         </div>
       </div>
@@ -123,12 +124,12 @@
     <section class="assignments-section" aria-labelledby="assignments-title">
       <div class="section-strip reveal" data-reveal>
         <span class="section-no">02</span>
-        <h2 id="assignments-title">两项作业</h2>
+        <h2 id="assignments-title">三项作业</h2>
         <span class="strip-line" aria-hidden="true"></span>
         <span class="strip-en">PICK A MISSION</span>
       </div>
 
-      <div class="assignment-grid">
+      <div class="assignment-grid has-third">
         <a class="assignment-card assignment-agent reveal" data-reveal href="agent-job/index.html" style="--reveal-delay: 80ms">
           <div class="card-head">
             <span class="card-no">TASK 01</span>
@@ -197,6 +198,40 @@
           </div>
           <div class="card-foot">
             <span>2 FRAMEWORKS / 300 EPOCHS</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="assignment-card assignment-vehicle reveal" data-reveal href="vehicle-job/index.html" style="--reveal-delay: 260ms">
+          <div class="card-head">
+            <span class="card-no">TASK 03</span>
+            <span class="card-type">VISION</span>
+          </div>
+          <div class="card-art card-art-vehicle" aria-hidden="true">
+            <svg viewBox="0 0 250 180">
+              <rect x="35" y="34" width="180" height="112" rx="7" fill="none" stroke="#d17f4d" stroke-width="3" stroke-dasharray="9 7"/>
+              <path d="M38 48V34h16M196 34h15v14M38 132v14h16M196 146h15v-14" fill="none" stroke="#d17f4d" stroke-width="4"/>
+              <path d="M52 126h146M68 126l16-37h76l20 37" fill="none" stroke="#22312a" stroke-width="5" stroke-linejoin="round"/>
+              <circle cx="82" cy="130" r="13" fill="#2f4439" stroke="#22312a" stroke-width="4"/>
+              <circle cx="170" cy="130" r="13" fill="#2f4439" stroke="#22312a" stroke-width="4"/>
+              <circle cx="82" cy="130" r="4" fill="#f2ead9"/>
+              <circle cx="170" cy="130" r="4" fill="#f2ead9"/>
+              <rect x="152" y="24" width="62" height="19" rx="4" fill="#22312a"/>
+              <text x="158" y="37" font-size="9" fill="#f2ead9" font-family="monospace">CAR 0.94</text>
+              <path d="M212 18l4-11 4 11 11 4-11 4-4 11-4-11-11-4z" fill="#a8b59e" stroke="#22312a" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>车辆识别<br><span class="title-sub">Browser Object Detection</span></h3>
+            <p>上传一张照片，在浏览器里框出车辆、标出置信度，按类别统计。</p>
+            <div class="card-tags">
+              <span>TENSORFLOW.JS</span>
+              <span>COCO-SSD</span>
+              <span>LOCAL</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>5 CLASSES / IN-BROWSER</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
